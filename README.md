@@ -1,69 +1,126 @@
-# React + TypeScript + Vite
+# Prueba Técnica Frontend - Sistema de Catálogo y Carrito
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Una **Single Page Application (SPA)** desarrollada con React, TypeScript y Vite que implementa un sistema completo de catálogo de productos con carrito de compras persistente.
 
-Currently, two official plugins are available:
+## 🚀 Características Principales
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Autenticación simulada** con manejo de tokens
+- **Catálogo de productos** con filtros, búsqueda y paginación
+- **Detalle de producto** con navegación dinámica
+- **Carrito de compras persistente** con localStorage
+- **Manejo robusto de estados** (carga, vacíos, errores)
+- **Rutas protegidas** y navegación intuitiva
+- **Diseño responsive** con Tailwind CSS
+- **Accesibilidad básica** (a11y) implementada
 
-## Expanding the ESLint configuration
+## 🛠️ Stack Tecnológico
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Frontend**: React 19 + TypeScript
+- **Bundler**: Vite
+- **Estado Global**: Redux Toolkit
+- **Routing**: React Router v7
+- **Estilos**: Tailwind CSS v4
+- **HTTP Client**: Axios
+- **Iconografía**: Lucide React
+- **Mock API**: JSON Server
+- **Linting**: ESLint
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 📋 Prerrequisitos
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+- Node.js (versión 16 o superior)
+- Yarn (recomendado) o npm
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## ⚡ Instalación y Ejecución
+
+### Instalación de dependencias
+```bash
+yarn install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Ejecución completa (aplicación + mock server)
+```bash
+yarn dev:full
 ```
+
+Este comando ejecuta concurrentemente:
+- **Mock API Server** en `http://localhost:3001`
+- **Aplicación React** en `http://localhost:5173`
+
+### Comandos alternativos
+
+```bash
+# Solo desarrollo de la aplicación
+yarn dev
+
+# Solo mock server
+yarn mock-server
+
+# Build de producción
+yarn build
+
+# Preview del build
+yarn preview
+
+# Linting
+yarn lint
+```
+
+## 🏗️ Arquitectura del Proyecto
+
+```
+src/
+├── app/                    # Configuración principal de la aplicación
+│   ├── layouts/           # Layouts principales (RootLayout)
+│   ├── router/            # Configuración de rutas
+│   └── store/             # Store principal de Redux
+├── features/              # Características organizadas por dominio
+│   ├── auth/              # Módulo de autenticación
+│   │   ├── components/    # Componentes específicos de auth
+│   │   ├── hooks/         # Custom hooks de auth
+│   │   ├── services/      # Servicios de autenticación
+│   │   ├── store/         # Slice de Redux para auth
+│   │   └── types/         # Tipos TypeScript de auth
+│   ├── cart/              # Módulo de carrito de compras
+│   │   ├── components/    # Componentes del carrito
+│   │   ├── hooks/         # Hooks del carrito
+│   │   ├── services/      # Lógica de negocio del carrito
+│   │   ├── store/         # Slice de Redux para carrito
+│   │   └── types/         # Tipos del carrito
+│   ├── layout/            # Componentes de layout compartidos
+│   │   └── components/    # Header y otros elementos de layout
+│   └── products/          # Módulo de productos
+│       ├── components/    # Componentes de productos
+│       ├── hooks/         # Hooks de productos
+│       ├── services/      # Servicios de productos
+│       ├── store/         # Slice de Redux para productos
+│       └── types/         # Tipos de productos
+├── pages/                 # Páginas/vistas principales
+│   ├── CartPage/          # Página del carrito
+│   ├── HomePage/          # Página de inicio
+│   ├── LoginPage/         # Página de login
+│   ├── ProductsPage/      # Catálogo de productos
+│   └── [...]              # Otras páginas
+├── shared/                # Recursos compartidos
+│   ├── components/        # Componentes UI reutilizables
+│   ├── services/          # Cliente HTTP y servicios base
+│   ├── types/             # Tipos globales
+│   └── utils/             # Utilidades compartidas
+└── [archivos raíz]        # App.tsx, main.tsx, etc.
+```
+
+## 🔐 Autenticación
+
+La aplicación implementa un sistema de autenticación simulado:
+
+- **Usuario demo**: `user@test.com`
+- **Contraseña demo**: `123456`
+- **Token persistido** en localStorage
+- **Rutas protegidas** que requieren autenticación
+
+## 🛒 Funcionalidades del Carrito
+
+- Agregar/quitar productos
+- Modificar cantidades
+- Persistencia en localStorage
+- Cálculo automático de totales
+- Validación de stock disponible
